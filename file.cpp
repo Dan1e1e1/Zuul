@@ -1,14 +1,20 @@
 #include <iostream>
 #include <vector>
+#include <map>
 #include "room.h"
 using namespace std;
 int main() {
-  vector<room*> exits;
-  room* exit = new room(exits);
-  exits.push_back(exit);
-  exit.push_back("west");
-  for (int i = 0; i < exits.size(); i++) {
-    exits[i]->getExits();
+  map<const char*, room*> e; 
+  //room* exit = new room(exit);
+  //exit.push_back(exit);
+  //exit.push_back("west");
+  //for (int i = 0; i < exit.size(); i++) {
+  //exit[i]->getExits();
+  //}
+  //cout << "called main";
+  room* cs = new room();
+  e["west"] = cs;
+  for (const auto& [key, value] : e) {
+    cout << "Room: " << value->getExits() << " Exit: " << key;
   }
-  cout << "called main";
 }

@@ -1,14 +1,17 @@
 #pragma once
 #include <iostream>
 #include <vector>
+#include <map>
 using namespace std;
 class room {
  public:
   //constructor
-  room(vector<room*> e);
-  vector<room*> getExits();
+  room();
+  room(map<const char*, room*> e);
+  map<const char*, room*> getExits();
  protected:
  //vector that stores the exits
-  //char exit[6];
-  vector<room*> exits;
+  map<room*, room*> e;
+ private:
+  map<const char*, room*> exit;
 };

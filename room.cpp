@@ -1,12 +1,16 @@
 #include <iostream>
 #include <cstring>
 #include <vector>
+#include <map>
 #include "room.h"
 using namespace std;
 //constructor
-room::room(vector<room*> e) {
-  exits = e;
+room::room(map<const char*, room*> e) {
+  exit = e;
 }
-vector<room*> room::getExits() {
-  return exits;
+char[81] room::getExits() {
+  return exit;
 }
+room::room() {
+}
+
