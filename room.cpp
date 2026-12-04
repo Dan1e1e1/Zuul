@@ -8,8 +8,11 @@ using namespace std;
 room::room(map<const char*, room*> e) {
   exit = e;
 }
-char[81] room::getExits() {
+map<const char*, room*> room::getExits() {
   return exit;
+}
+vector<room*> room::getRoom() {
+  return room_;
 }
 room::room() {
 }

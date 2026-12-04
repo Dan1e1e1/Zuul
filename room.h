@@ -9,9 +9,10 @@ class room {
   room();
   room(map<const char*, room*> e);
   map<const char*, room*> getExits();
+  vector<room*> getRoom();
+  int number = 0;
  protected:
- //vector that stores the exits
-  map<room*, room*> e;
- private:
+  vector<room*> room_;
   map<const char*, room*> exit;
 };
+
