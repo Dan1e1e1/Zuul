@@ -3,17 +3,20 @@
 #include <vector>
 #include <map>
 #include "room.h"
+#include <cstring>
 using namespace std;
 //constructor
-room::room(map<const char*, room*> e) {
-  exit = e;
+room::room() {
 }
-map<const char*, room*> room::getExits() {
+room::room(const char* d, const char* e) {
+  strcpy(description, d);
+  strcpy(exit, e);
+  
+}
+const char* room::getExits() {
   return exit;
 }
-vector<room*> room::getRoom() {
-  return room_;
-}
-room::room() {
+const char* room::getDescription() {
+  return description;
 }
 

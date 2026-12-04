@@ -1,4 +1,3 @@
-
 #include <iostream>
 #include <vector>
 #include <map>
@@ -7,22 +6,15 @@ using namespace std;
 int main() {
   //used to define e
   map<const char*, room*> e;
-  vector<room*> room_;
-  //room* exit = new room(exit);
-  //exit.push_back(exit);
-  //exit.push_back("west");
-  //for (int i = 0; i < exit.size(); i++) {
-  //exit[i]->getExits();
-  //}
-  //cout << "called main";
-  room* cs = new room();
-  e["west"] = cs;
-  room* lunch = new room();
-  e["east"] = lunch;
-  room_.push_back(cs);
-  room_.push_back(lunch);
-  for (size_t i = 0; i < room_.size(); ++i) {
-    cout << i << ":" << room_[i]->number;
+  vector<room*> rooms;
+  room* cs = new room("Computer Lab", "North");
+  //e["west"] = cs;
+  room* lunch = new room("Lunch", "South");
+  //e["east"] = lunch;
+  rooms.push_back(cs);
+  rooms.push_back(lunch);
+  for (size_t i = 0; i < rooms.size(); ++i) {
+    cout << i << ":" << rooms[i]->getDescription();
   }
   //for (const auto& [key, value] : e) {
   //cout << "Room: " << getRoom() << " Exit: " << key;

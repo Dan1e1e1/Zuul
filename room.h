@@ -7,12 +7,12 @@ class room {
  public:
   //constructor
   room();
-  room(map<const char*, room*> e);
-  map<const char*, room*> getExits();
-  vector<room*> getRoom();
-  int number = 0;
+  room(const char* d, const char* e);
+  const char* getExits();
+  const char* getDescription();
  protected:
-  vector<room*> room_;
-  map<const char*, room*> exit;
+  char description[81];
+  char exit[81];
+  char room_[81];
 };
 
