@@ -8,7 +8,7 @@ class room {
   //constructor
   room();
   room(const char* d, const char* e1, const char* e2, const char* e3, const char* e4);
-  const char* getExits();
+  map<const char*, room*> getExits();
   const char* getDescription();
  protected:
   char description[81];
