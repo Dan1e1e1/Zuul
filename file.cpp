@@ -12,7 +12,7 @@ int main() {
   rooms.push_back(study_hall);
   room* physics = new room("In the physics classroom", "North", "East", "None", "West");
   rooms.push_back(physics);
-  room* storage = new room("In the storage area", "None", "None", "South", "West");
+  room* storage = new room("In the storage area", "None", "None", "South", "None");
   rooms.push_back(storage);
   room* cafeteria = new room("In the cafeteria", "North", "East", "South", "West");
   rooms.push_back(cafeteria);
@@ -24,9 +24,9 @@ int main() {
   rooms.push_back(auditorium);
   room* gym = new room("In the gym", "North", "None", "South", "None");
   rooms.push_back(gym);
-  room* lockers = new room("In the locker room", "None", "East", "None", "None");
+  room* lockers = new room("In the locker room", "None", "East", "South", "None");
   rooms.push_back(lockers);
-  room* secret = new room("In the secret room, congratuations", "None", "East", "None", "None");
+  room* secret = new room("In the secret room", "None", "None", "None", "West");
   rooms.push_back(secret);
   room* exit = new room("You found the exit, congratuations!", "North", "None", "None", "None");
   rooms.push_back(exit);
@@ -38,6 +38,7 @@ int main() {
   rooms.push_back(attendence);
   room* spanish = new room("In the spanish classroom", "North", "None", "None", "None");
   rooms.push_back(spanish);
+
   for (auto& x : study_hall->getExits()) {
     if (strcmp(x.first, "East") == 0)
       x.second = physics;
@@ -98,6 +99,11 @@ int main() {
     if (strcmp(x.first, "West") == 0)
       x.second = lockers;
   }
+  for (auto& x : exit->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = auditorium;
+  }
+  
   for (auto& x : computer_lab->getExits()) {
     if (strcmp(x.first, "North") == 0)
       x.second = office;
@@ -120,20 +126,45 @@ int main() {
     if (strcmp(x.first, "West") == 0)
       x.second = computer_lab;
   }
-  //for (const auto& [key, value] : e) {
-  //cout << "Room: " << getRoom() << " Exit: " << key;
-  //}
-  for (size_t i = 0; i < rooms.size(); ++i) {
-    cout << i << ":" << rooms[i]->getDescription() << endl;
-    e = rooms[i]->getExits();
-    for (const auto& [key, value] : e) {
-      cout << "Exit: " << key;
-      if (value != nullptr) {
-        cout << " goes to " << value->getDescription();
-      }
-      cout << endl;
+  room* currentRoom = start;
+  char direction[10];
+  while (true) {
+    cout << "\n" << currentRoom->getDescription() << endl;
+    cout << "Exits:" << endl;
+    for (auto& x : currentRoom->getExits()) {
+      cout << x.first << endl;
     }
-    cout << endl;
+    cout << "which direction? ";
+    cin >> direction;
+    bool moved = false;
+
+    for (auto& x : currentRoom->getExits()) {
+      if (strcmp(x.first, direction) == 0) {
+	if (x.second != nullptr) {
+	  currentRoom = x.second;
+	  moved = true;
+	}
+      }
+    }
+    if (moved == false) {
+      cout << "You cannot go that way" << endl;
+    }
   }
+  
+  
+  //printing all the exits and descriptions
+  
+  //for (size_t i = 0; i < rooms.size(); ++i) {
+  //cout << i << ":" << rooms[i]->getDescription() << endl;
+  //e = rooms[i]->getExits();
+  //for (const auto& [key, value] : e) {
+  //  cout << "Exit: " << key;
+  //  if (value != nullptr) {
+  //    cout << " goes to " << value->getDescription();
+  //  }
+  //  cout << endl;
+  // }
+  // cout << endl;
+  //}
 
 }
