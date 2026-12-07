@@ -1,3 +1,12 @@
+//Daniel Michael 12/6/26 Zuul
+//file.cpp - Acts as the main file that allows the other files to work. Stores the rooms and items along with the winning conditions. To play you need to type a direction and collect at least
+//4 items and reach the exit room to complete the game.
+
+//Map from last year python Zuul
+//https://codehs.com/uploads/9baa91fdd5df36051a5bab1ece2ab4a4
+
+//Items:
+//Fork is inside the cafeteria, box is inside the storage room, cards are in the auitorium, weights are in the gym, key is inside the lockers, apple and chair are in the secret room.  
 #include <iostream>
 #include <vector>
 #include <map>
@@ -8,8 +17,13 @@ using namespace std;
 int main() {
   //used to define e
   map<const char*, room*> e;
+  //vector of room pointers
   vector<room*> rooms;
+  //vector of item pointers
   vector<item*> inventory;
+
+  //room creation
+  
   room* study_hall = new room("In the study hall", "None", "East", "None", "None");
   rooms.push_back(study_hall);
   room* physics = new room("In the physics classroom", "North", "East", "None", "West");
@@ -41,6 +55,8 @@ int main() {
   room* spanish = new room("In the spanish classroom", "North", "None", "None", "None");
   rooms.push_back(spanish);
 
+  //item creation
+  
   item* fork = new item("Fork");
   cafeteria->items.push_back(fork);
   item* box = new item("Box");
@@ -55,7 +71,8 @@ int main() {
   item* chair = new item("chair");
   secret->items.push_back(apple);
   secret->items.push_back(chair);
-  
+
+  //connect the rooms
   for (auto& x : study_hall->getExits()) {
     if (strcmp(x.first, "East") == 0)
       x.second = physics;
@@ -143,17 +160,20 @@ int main() {
     if (strcmp(x.first, "West") == 0)
       x.second = computer_lab;
   }
+  //current room set to the start
   room* currentRoom = start;
   char direction[10];
   char answer;
   char drop;
   bool loop = true;
   while (loop == true) {
+    //print exits
     cout << "\n" << currentRoom->getDescription() << endl;
     cout << "Exits:" << endl;
     for (auto& x : currentRoom->getExits()) {
       cout << x.first << endl;
     }
+    //print items
     cout << "\nItems:" << endl;
     for (size_t i = 0; i < currentRoom->items.size(); ++i) {
       cout << currentRoom->items[i]->getName() << endl;
@@ -169,6 +189,7 @@ int main() {
 	--i;
       }
     }
+    //allow for items to be dropped in the rooms
     cout << "Would you like to drop an item? (y/n) ";
     cin >> drop;
     if (drop == 'y') {
@@ -198,6 +219,7 @@ int main() {
     
     cout << "which direction? (type 'Quit' if you want to quit) ";
     cin >> direction;
+    
     if (strcmp(direction, "Quit") == 0) {
       cout << "Good bye" << endl;
       loop = false;

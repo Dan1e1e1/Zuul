@@ -1,3 +1,6 @@
+//Daniel Michael 12/6/26 Zuul
+//room.cpp - has the getter functions needed for the main file
+
 #include <iostream>
 #include <cstring>
 #include <vector>
@@ -5,9 +8,10 @@
 #include "room.h"
 #include <cstring>
 using namespace std;
-//constructor
+//default constructor
 room::room() {
 }
+//constructor with description and 4 exits
 room::room(const char* d, const char* e1, const char* e2, const char* e3, const char* e4) {
   strcpy(description, d);
   strcpy(exit1, e1);
@@ -23,7 +27,7 @@ room::room(const char* d, const char* e1, const char* e2, const char* e3, const 
     exits[exit3] = nullptr;
   if (strcmp(exit4, "None") != 0)
     exits[exit4] = nullptr;
-} //only returns the last exit, need to change to map so it can return all
+}
 map<const char*, room*>& room::getExits() {
   return exits;
 }
