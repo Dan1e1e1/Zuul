@@ -3,11 +3,13 @@
 #include <map>
 #include <cstring>
 #include "room.h"
+#include "item.h"
 using namespace std;
 int main() {
   //used to define e
   map<const char*, room*> e;
   vector<room*> rooms;
+  
   room* study_hall = new room("In the study hall", "None", "East", "None", "None");
   rooms.push_back(study_hall);
   room* physics = new room("In the physics classroom", "North", "East", "None", "West");
@@ -39,6 +41,21 @@ int main() {
   room* spanish = new room("In the spanish classroom", "North", "None", "None", "None");
   rooms.push_back(spanish);
 
+  item* fork = new item("Fork");
+  cafeteria->items.push_back(fork);
+  item* box = new item("Box");
+  storage->items.push_back(box);
+  item* cards = new item("Deck of cards");
+  auditorium->items.push_back(cards);
+  item* weights = new item("weights");
+  gym->items.push_back(weights);
+  item* key = new item("key");
+  lockers->items.push_back(key);
+  item* apple = new item("apple");
+  item* chair = new item("chair");
+  secret->items.push_back(apple);
+  secret->items.push_back(chair);
+  
   for (auto& x : study_hall->getExits()) {
     if (strcmp(x.first, "East") == 0)
       x.second = physics;
@@ -133,6 +150,10 @@ int main() {
     cout << "Exits:" << endl;
     for (auto& x : currentRoom->getExits()) {
       cout << x.first << endl;
+    }
+    cout << "Items:" << endl;
+    for (size_t i = 0; i < currentRoom->items.size(); ++i) {
+      cout << currentRoom->items[i]->getName() << endl;
     }
     cout << "which direction? ";
     cin >> direction;
