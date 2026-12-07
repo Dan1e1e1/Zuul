@@ -178,7 +178,7 @@ int main() {
     for (size_t i = 0; i < currentRoom->items.size(); ++i) {
       cout << currentRoom->items[i]->getName() << endl;
     }
-    for (size_t i = 0; currentRoom->items.size(); ++i) {
+    for (size_t i = 0; i < currentRoom->items.size(); ++i) {
       cout << "Do you want to pick up " << currentRoom->items[i]->getName() << "? (y/n) ";
       cin >> answer;
 
