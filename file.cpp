@@ -147,7 +147,8 @@ int main() {
   char direction[10];
   char answer;
   char drop;
-  while (true) {
+  bool loop = true;
+  while (loop == true) {
     cout << "\n" << currentRoom->getDescription() << endl;
     cout << "Exits:" << endl;
     for (auto& x : currentRoom->getExits()) {
@@ -181,7 +182,7 @@ int main() {
 	}
 
 	int choice;
-	cout << "Which item number would you like to drop";
+	cout << "Which item number would you like to drop? ";
 	cin >> choice;
 	if (choice >= 0 && choice < inventory.size()) {
 	  currentRoom->items.push_back(inventory[choice]);
@@ -195,8 +196,12 @@ int main() {
       }
     }
     
-    cout << "which direction? ";
+    cout << "which direction? (type 'Quit' if you want to quit) ";
     cin >> direction;
+    if (strcmp(direction, "Quit") == 0) {
+      cout << "Good bye" << endl;
+      loop = false;
+    }
     bool moved = false;
 
     for (auto& x : currentRoom->getExits()) {
@@ -207,8 +212,19 @@ int main() {
 	}
       }
     }
-    if (moved == false) {
+    //make sure that when you quit it doesnt print this
+    if (moved == false && loop == true) {
       cout << "You cannot go that way" << endl;
+    }
+    if (currentRoom == exit) {
+      if (inventory.size() >= 4) {
+        cout << "Congratulations! You win!" << endl;
+        loop = false;
+      }
+      else {
+	cout << "you need at least 4 items to leave" << endl;
+	cout << "you currently have " << inventory.size() << " items" << endl;
+      }
     }
   }
   
