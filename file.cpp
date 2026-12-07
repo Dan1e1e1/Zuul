@@ -1,6 +1,7 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <cstring>
 #include "room.h"
 using namespace std;
 int main() {
@@ -37,14 +38,102 @@ int main() {
   rooms.push_back(attendence);
   room* spanish = new room("In the spanish classroom", "North", "None", "None", "None");
   rooms.push_back(spanish);
-  for (size_t i = 0; i < rooms.size(); ++i) {
-    cout << i << ":" << rooms[i]->getDescription() << endl;
-    e = rooms[i]->getExits();
-    for (const auto& [key, value] : e) {
-      cout << "Exit: " << key << endl;
-    }
+  for (auto& x : study_hall->getExits()) {
+    if (strcmp(x.first, "East") == 0)
+      x.second = physics;
+  }
+  for (auto& x : physics->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = storage;
+    if (strcmp(x.first, "East") == 0)
+      x.second = cafeteria;
+    if (strcmp(x.first, "West") == 0)
+      x.second = study_hall;
+  }
+  for (auto& x : storage->getExits()) {
+    if (strcmp(x.first, "South") == 0)
+      x.second = physics;
+  }
+  for (auto& x : cafeteria->getExits()) {
+      if (strcmp(x.first, "North") == 0)
+	x.second = math;
+      if (strcmp(x.first, "East") == 0)
+	x.second = auditorium;
+      if (strcmp(x.first, "South") == 0)
+	x.second = start;
+      if (strcmp(x.first, "West") == 0)
+	x.second = physics;
+  }
+  for (auto& x : math->getExits()) {
+    if (strcmp(x.first, "South") == 0)
+      x.second = cafeteria;
+  }
+  for (auto& x : start->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = cafeteria;
+  }
+  for (auto& x : auditorium->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = gym;
+    if (strcmp(x.first, "East") == 0)
+      x.second = computer_lab;
+    if (strcmp(x.first, "South") == 0)
+      x.second = exit;
+    if (strcmp(x.first, "West") == 0)
+      x.second = cafeteria;
+  }
+  for (auto& x : gym->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = lockers;
+    if (strcmp(x.first, "South") == 0)
+      x.second = auditorium;
+  }
+  for (auto& x : lockers->getExits()) {
+    if (strcmp(x.first, "East") == 0)
+      x.second = secret;
+    if (strcmp(x.first, "South") == 0)
+      x.second = gym;
+  }
+  for (auto& x : secret->getExits()) {
+    if (strcmp(x.first, "West") == 0)
+      x.second = lockers;
+  }
+  for (auto& x : computer_lab->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = office;
+    if (strcmp(x.first, "East") == 0)
+      x.second = attendence;
+    if (strcmp(x.first, "South") == 0)
+      x.second = spanish;
+    if (strcmp(x.first, "West") == 0)
+      x.second = auditorium;
+  }
+  for (auto& x : office->getExits()) {
+    if (strcmp(x.first, "South") == 0)
+      x.second = computer_lab;
+  }
+  for (auto& x : spanish->getExits()) {
+    if (strcmp(x.first, "North") == 0)
+      x.second = computer_lab;
+  }
+  for (auto& x : attendence->getExits()) {
+    if (strcmp(x.first, "West") == 0)
+      x.second = computer_lab;
   }
   //for (const auto& [key, value] : e) {
   //cout << "Room: " << getRoom() << " Exit: " << key;
   //}
+  for (size_t i = 0; i < rooms.size(); ++i) {
+    cout << i << ":" << rooms[i]->getDescription() << endl;
+    e = rooms[i]->getExits();
+    for (const auto& [key, value] : e) {
+      cout << "Exit: " << key;
+      if (value != nullptr) {
+        cout << " goes to " << value->getDescription();
+      }
+      cout << endl;
+    }
+    cout << endl;
+  }
+
 }
