@@ -9,7 +9,7 @@ int main() {
   //used to define e
   map<const char*, room*> e;
   vector<room*> rooms;
-  
+  vector<item*> inventory;
   room* study_hall = new room("In the study hall", "None", "East", "None", "None");
   rooms.push_back(study_hall);
   room* physics = new room("In the physics classroom", "North", "East", "None", "West");
@@ -145,16 +145,56 @@ int main() {
   }
   room* currentRoom = start;
   char direction[10];
+  char answer;
+  char drop;
   while (true) {
     cout << "\n" << currentRoom->getDescription() << endl;
     cout << "Exits:" << endl;
     for (auto& x : currentRoom->getExits()) {
       cout << x.first << endl;
     }
-    cout << "Items:" << endl;
+    cout << "\nItems:" << endl;
     for (size_t i = 0; i < currentRoom->items.size(); ++i) {
       cout << currentRoom->items[i]->getName() << endl;
     }
+    for (size_t i = 0; currentRoom->items.size(); ++i) {
+      cout << "Do you want to pick up " << currentRoom->items[i]->getName() << "? (y/n) ";
+      cin >> answer;
+
+      if (answer == 'y') {
+	inventory.push_back(currentRoom->items[i]);
+        cout << "Added item" << endl;
+	currentRoom->items.erase(currentRoom->items.begin() + i);
+	--i;
+      }
+    }
+    cout << "Would you like to drop an item? (y/n) ";
+    cin >> drop;
+    if (drop == 'y') {
+      if (inventory.size() == 0) {
+	cout << "your inventory is empty" << endl;
+      }
+      else {
+	cout << "Inventory" << endl;
+	for (size_t i = 0; i < inventory.size(); ++i) {
+	  cout << i << ": " << inventory[i]->getName() << endl;
+	}
+
+	int choice;
+	cout << "Which item number would you like to drop";
+	cin >> choice;
+	if (choice >= 0 && choice < inventory.size()) {
+	  currentRoom->items.push_back(inventory[choice]);
+	  cout << "you dropped: " << inventory[choice]->getName() << endl;
+	  inventory.erase(inventory.begin() + choice);
+
+	}
+	else {
+	  cout << "invalid item number, try again" << endl;
+	}
+      }
+    }
+    
     cout << "which direction? ";
     cin >> direction;
     bool moved = false;
